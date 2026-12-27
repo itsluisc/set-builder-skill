@@ -1,0 +1,8 @@
+name = "my-set-builder"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+# Private storage for new rooms. APP_KEY and WORKER_KEY are secrets, never in this file.
+[[r2_buckets]]
+binding = "ROOMS"
+bucket_name = "my-set-builder-rooms"

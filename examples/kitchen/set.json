@@ -1,0 +1,381 @@
+{
+  "title": "A small kitchen",
+  "sets": [
+    {
+      "kicker": "With what you have",
+      "name": "Fruit and Steel",
+      "line": "An angled shot past the fruit bowl gives the stool a layered kitchen backdrop.",
+      "cost": "Nothing to buy",
+      "before": "photo-1.jpg",
+      "after": "preview-1.jpg",
+      "room": {
+        "width": 9,
+        "depth": 15,
+        "walls": {
+          "north": "sink window",
+          "east": "fridge wall",
+          "south": "kitchen entry",
+          "west": "stove cabinets"
+        }
+      },
+      "spots": [
+        {
+          "id": "seat",
+          "title": "Seat",
+          "big": "4.5 ft off the fridge wall",
+          "small": "6 ft from the kitchen entry",
+          "item": "Wood stool",
+          "have": "photo",
+          "x": 4.5,
+          "z": 8.9
+        },
+        {
+          "id": "camera",
+          "title": "Camera",
+          "big": "4.5 ft away",
+          "small": "Eye height, 4 ft up, phone on 2x",
+          "x": 1.8,
+          "z": 12.7
+        },
+        {
+          "id": "light",
+          "title": "Main light",
+          "big": "45° to the left",
+          "small": "4 ft from the face, 6 ft high, tipped down 27°",
+          "item": "Little light",
+          "have": "said",
+          "x": 0.56,
+          "z": 9.57
+        },
+        {
+          "id": "mic",
+          "title": "Mic",
+          "big": "4 to 6 in from the mouth",
+          "small": "Rest it securely on the peninsula beside the stool, aimed toward the mouth.",
+          "item": "Shure mic",
+          "have": "said",
+          "x": 4.04,
+          "z": 9.55
+        }
+      ],
+      "light": {
+        "angle": 45,
+        "side": "left"
+      },
+      "steps": [
+        {
+          "title": "Clear the frame",
+          "detail": "Put away the kettle and dish rack, tuck cables away and turn off the ceiling lights."
+        },
+        {
+          "title": "Lower the blind",
+          "detail": "Pull it fully down to cut daylight behind the stool."
+        },
+        {
+          "title": "Shift the stool",
+          "detail": "Bring it beside the peninsula tip and face the camera across the front of the counter."
+        },
+        {
+          "title": "Put the seat here",
+          "detail": "4.5 ft from the fridge wall and 6 ft from the kitchen entry, turned to the camera."
+        },
+        {
+          "title": "Set the camera",
+          "detail": "4.5 ft in front of the seat. Lens at eye height, about 4 ft up. Phone on 2x, held sideways or upright."
+        },
+        {
+          "title": "Place the main light",
+          "detail": "45° to the left of the camera, 4 ft from the face, 6 ft high, tipped down 27°. Use the softest setting and dim it for gentle light on the face."
+        },
+        {
+          "title": "Bring the mic in",
+          "detail": "A hand away from the mouth, 4 to 6 inches, just below the chin and pointing up at it. Rest it securely on the peninsula beside the stool, aimed toward the mouth."
+        },
+        {
+          "title": "Check your shot",
+          "detail": "Record ten seconds. Listen back, and look for a small spark of light in each eye."
+        }
+      ]
+    },
+    {
+      "kicker": "Closest to the kitchen of a cosy cooking show",
+      "name": "Amber Pantry",
+      "line": "Dark shelving, pale plates and a low amber lamp echo the cosy cooking set.",
+      "cost": "About $120 to $300 to get it all",
+      "before": "photo-1.jpg",
+      "after": "preview-2.jpg",
+      "room": {
+        "width": 9,
+        "depth": 15,
+        "walls": {
+          "north": "sink window",
+          "east": "fridge wall",
+          "south": "kitchen entry",
+          "west": "stove cabinets"
+        }
+      },
+      "spots": [
+        {
+          "id": "seat",
+          "title": "Seat",
+          "big": "4 ft off the fridge wall",
+          "small": "7 ft from the kitchen entry",
+          "item": "Wood stool",
+          "have": "photo",
+          "x": 5.1,
+          "z": 7.8
+        },
+        {
+          "id": "camera",
+          "title": "Camera",
+          "big": "4.5 ft away",
+          "small": "Eye height, 4 ft up, phone on 2x",
+          "x": 6,
+          "z": 3.2
+        },
+        {
+          "id": "light",
+          "title": "Main light",
+          "big": "45° to the left",
+          "small": "4 ft from the face, 6 ft high, tipped down 27°",
+          "item": "Little light",
+          "have": "said",
+          "x": 8.42,
+          "z": 5.57
+        },
+        {
+          "id": "glow",
+          "title": "Background light",
+          "big": "6.5 ft behind the seat",
+          "small": "Set it low on the shelf and dim it to a small pool of amber.",
+          "item": "Small amber lamp",
+          "have": "buy",
+          "x": 7.5,
+          "z": 13.7
+        },
+        {
+          "id": "mic",
+          "title": "Mic",
+          "big": "4 to 6 in from the mouth",
+          "small": "Mount it on a floor boom beside the stool and bring it in below frame.",
+          "item": "Shure mic",
+          "have": "said",
+          "x": 5.25,
+          "z": 7.01
+        }
+      ],
+      "light": {
+        "angle": 45,
+        "side": "left"
+      },
+      "steps": [
+        {
+          "title": "Clear the entry side",
+          "detail": "Tuck cables away, turn off ceiling lights and leave the west side of the entry open."
+        },
+        {
+          "title": "Build the pantry backdrop",
+          "detail": "Set the shelf on the east side of the entry and style it with pale plates."
+        },
+        {
+          "title": "Light the lower shelf",
+          "detail": "Place the lamp to one side and set the potted herb on the opposite side."
+        },
+        {
+          "title": "Face the sink",
+          "detail": "Set the stool beyond the peninsula tip and raise the blind for front fill."
+        },
+        {
+          "title": "Put the seat here",
+          "detail": "4 ft from the fridge wall and 7 ft from the kitchen entry, turned to the camera."
+        },
+        {
+          "title": "Set the camera",
+          "detail": "4.5 ft in front of the seat. Lens at eye height, about 4 ft up. Phone on 2x, held sideways or upright."
+        },
+        {
+          "title": "Place the main light",
+          "detail": "45° to the left of the camera, 4 ft from the face, 6 ft high, tipped down 27°. Keep the light soft and low, with the raised blind providing soft front fill."
+        },
+        {
+          "title": "Add the glow behind",
+          "detail": "Set it low on the shelf and dim it to a small pool of amber. About 6.5 ft behind the seat."
+        },
+        {
+          "title": "Bring the mic in",
+          "detail": "A hand away from the mouth, 4 to 6 inches, just below the chin and pointing up at it. Mount it on a floor boom beside the stool and bring it in below frame."
+        },
+        {
+          "title": "Check your shot",
+          "detail": "Record ten seconds. Listen back, and look for a small spark of light in each eye."
+        }
+      ],
+      "buy": [
+        {
+          "name": "Dark backed shelf",
+          "why": "Gives the reverse shot a dark pantry backdrop with room for dishes and the lamp.",
+          "link": "https://www.bhphotovideo.com/c/search?q=Dark%20backed%20shelf",
+          "low": 70,
+          "high": 180
+        },
+        {
+          "name": "Small amber lamp",
+          "why": "Adds a warm glow behind the stool.",
+          "link": "https://www.bhphotovideo.com/c/search?q=Small%20amber%20lamp",
+          "low": 20,
+          "high": 50
+        },
+        {
+          "name": "Floor boom mic stand",
+          "why": "Brings the Shure close without taking up counter space.",
+          "link": "https://www.bhphotovideo.com/c/search?q=Floor%20boom%20mic%20stand",
+          "low": 30,
+          "high": 70
+        }
+      ]
+    },
+    {
+      "kicker": "The best version",
+      "name": "Herbs and Oak",
+      "line": "A diagonal into the stove corner layers a wood board, green leaves and softly lit tile.",
+      "cost": "About $130 to $305 to get it all",
+      "before": "photo-1.jpg",
+      "after": "preview-3.jpg",
+      "room": {
+        "width": 9,
+        "depth": 15,
+        "walls": {
+          "north": "sink window",
+          "east": "fridge wall",
+          "south": "kitchen entry",
+          "west": "stove cabinets"
+        }
+      },
+      "spots": [
+        {
+          "id": "seat",
+          "title": "Seat",
+          "big": "4 ft off the fridge wall",
+          "small": "5.5 ft from the kitchen entry",
+          "item": "Wood stool",
+          "have": "photo",
+          "x": 5.1,
+          "z": 9.3
+        },
+        {
+          "id": "camera",
+          "title": "Camera",
+          "big": "5 ft away",
+          "small": "Eye height, 4 ft up, phone on 2x",
+          "x": 6.8,
+          "z": 13.8
+        },
+        {
+          "id": "light",
+          "title": "Main light",
+          "big": "45° to the left",
+          "small": "4 ft from the face, 6 ft high, tipped down 27°",
+          "item": "LED with softbox and stand",
+          "have": "buy",
+          "x": 3.45,
+          "z": 12.95
+        },
+        {
+          "id": "glow",
+          "title": "Background light",
+          "big": "8 ft behind the seat",
+          "small": "Gel it pale amber and dim it for a small glow on the tile near the board.",
+          "item": "Little light",
+          "have": "said",
+          "x": 1,
+          "z": 2.6
+        },
+        {
+          "id": "mic",
+          "title": "Mic",
+          "big": "4 to 6 in from the mouth",
+          "small": "Put it on a floor boom on the fridge side, just below the frame.",
+          "item": "Shure mic",
+          "have": "said",
+          "x": 5.38,
+          "z": 10.05
+        }
+      ],
+      "light": {
+        "angle": 45,
+        "side": "left"
+      },
+      "steps": [
+        {
+          "title": "Clear the counters",
+          "detail": "Put away the kettle and dish rack, tuck cables away and turn off ceiling lights."
+        },
+        {
+          "title": "Dress the stove corner",
+          "detail": "Burners off and cool, nothing on the hob. Lean the board against the tile on the counter beside it, with the herb and little light next to it."
+        },
+        {
+          "title": "Shade the sink window",
+          "detail": "Lower the blind fully to keep the window from pulling focus."
+        },
+        {
+          "title": "Set the diagonal",
+          "detail": "Place the stool just past the peninsula tip and turn it toward the fridge side of the entry."
+        },
+        {
+          "title": "Put the seat here",
+          "detail": "4 ft from the fridge wall and 5.5 ft from the kitchen entry, turned to the camera."
+        },
+        {
+          "title": "Set the camera",
+          "detail": "5 ft in front of the seat. Lens at eye height, about 4 ft up. Phone on 2x, held sideways or upright."
+        },
+        {
+          "title": "Place the main light",
+          "detail": "45° to the left of the camera, 4 ft from the face, 6 ft high, tipped down 27°. Use the softbox close and keep it bright enough to lift the face gently."
+        },
+        {
+          "title": "Add the glow behind",
+          "detail": "Gel it pale amber and dim it for a small glow on the tile near the board. About 8 ft behind the seat."
+        },
+        {
+          "title": "Bring the mic in",
+          "detail": "A hand away from the mouth, 4 to 6 inches, just below the chin and pointing up at it. Put it on a floor boom on the fridge side, just below the frame."
+        },
+        {
+          "title": "Check your shot",
+          "detail": "Record ten seconds. Listen back, and look for a small spark of light in each eye."
+        }
+      ],
+      "buy": [
+        {
+          "name": "LED with softbox and stand",
+          "why": "Gives the face broad, even light for the diagonal shot.",
+          "link": "https://www.bhphotovideo.com/c/search?q=LED%20with%20softbox%20and%20stand",
+          "low": 95,
+          "high": 220
+        },
+        {
+          "name": "Floor boom mic stand",
+          "why": "Holds the Shure just below the shot and clear of the peninsula.",
+          "link": "https://www.bhphotovideo.com/c/search?q=Floor%20boom%20mic%20stand",
+          "low": 30,
+          "high": 70
+        },
+        {
+          "name": "Pale amber lighting gel",
+          "why": "Warms the small light on the stove-side tile.",
+          "link": "https://www.bhphotovideo.com/c/search?q=Pale%20amber%20lighting%20gel",
+          "low": 5,
+          "high": 15
+        }
+      ]
+    }
+  ],
+  "intro": "One phone photo, a mic and a little light. Three sets. The photo of the kitchen was made by AI, so no real home is shown.",
+  "why": [
+    "The counter in front gives depth.",
+    "The light comes from the side, 45 degrees off the camera.",
+    "Plants and wood behind, never a bare wall."
+  ]
+}

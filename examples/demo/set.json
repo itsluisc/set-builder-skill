@@ -1,0 +1,25 @@
+{
+  "title": "A quiet corner",
+  "intro": "Turn a spare chair and a reading lamp into a place to record.",
+  "look": {"name": "Honey and pine", "line": "Warm wood, deep greens and a soft pool of light."},
+  "why": ["The chair stands out against the green wall.", "A lamp gives the back corner depth."],
+  "sets": [{
+    "kicker": "Set 01",
+    "name": "The reading chair",
+    "line": "Leave a little space behind the chair.",
+    "cost": "$20 to $35",
+    "before": "before.png",
+    "after": "after.png",
+    "room": {"width": 12, "depth": 10, "walls": {"north": "Bookcase", "east": "Door", "south": "Hall", "west": "Curtains"}},
+    "spots": [
+      {"id": "seat", "x": 6, "z": 4, "title": "Seat", "big": "Face the hall", "item": "Reading chair", "have": "photo"},
+      {"id": "camera", "x": 6, "z": 9, "title": "Camera", "small": "Keep the lens at eye level.", "item": "Phone", "have": "said"},
+      {"id": "light", "x": 3.17, "z": 6.83, "title": "Main light", "small": "Raise it to 6 ft and tilt it down 27 degrees.", "item": "Soft light", "have": "buy"},
+      {"id": "glow", "x": 10, "z": 1, "title": "Back light", "item": "Reading lamp", "have": "photo"}
+    ],
+    "light": {"angle": 45, "side": "left"},
+    "steps": [{"title": "Move the chair", "detail": "Line it up with the middle of the back wall."}, {"title": "Turn on the lamp"}, {"title": "Record a test", "detail": "Check for glare."}],
+    "buy": [{"name": "Soft light", "why": "Soften the shadows on your face.", "low": 20, "high": 35}]
+  }],
+  "things": ["Reading lamp", "Striped cushion"]
+}
