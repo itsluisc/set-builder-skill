@@ -2,13 +2,26 @@
 // It only makes outgoing calls. Run by the LaunchAgent that scripts/install-online.sh sets up.
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile, rm, stat } from 'node:fs/promises';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { jobsAt } from './jobs.mjs';
 import { buildRoom } from './worker.mjs';
 
 const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+/** The Codex in the app's own folder keeps every picture and every talk it ever had: 4 GB in one evening. The rooms have theirs, so these go. */
+export async function tidy(home, older = 3600_000) {
+  const now = Date.now();
+  for (const folder of ['generated_images', 'sessions'])
+    for (const name of await readdir(join(home, folder), { recursive: true }).catch(() => [])) {
+      const at = await stat(join(home, folder, name)).catch(() => null);
+      if (at?.isFile() && now - at.mtimeMs > older) await rm(join(home, folder, name), { force: true });
+    }
+  for (const name of await readdir(home).catch(() => []))
+    if (/^thread_history_\d+\.sqlite(-wal|-shm)?$/.test(name) && ((await stat(join(home, name)).catch(() => null))?.size ?? 0) > 2e8) await rm(join(home, name), { force: true });
+}
 
 /** One pass: take the next room, if any, and see it through. Returns its id. */
 export async function collect({ site, key, jobs, busy = new Set(), claimed = () => {}, wait = 400, greet = 30000 }) {
@@ -62,7 +75,7 @@ async function seeThrough(call, jobs, row, wait, greet) {
     const at = (name) => jobs.file('projects/' + id + '/' + name);
     const body = await readFile(at('project.json'));
     const project = JSON.parse(body);
-    const names = [project.look?.file, ...Object.values(project.photos).map((p) => p.file), ...project.sets.map((s) => s.preview)];
+    const names = [project.look?.file, ...Object.values(project.photos).map((p) => p.file), ...project.sets.flatMap((s) => [s.preview, s.shot])];
     const put = async (name) => {
       const path = at(name);
       if (path && existsSync(path)) await call('out/' + id + '/' + name, { method: 'PUT', body: await readFile(path) }).then(() => sentFiles.add(name));
@@ -105,7 +118,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // Asks often for half a day after someone used it, and every five seconds after that.
   const busy = new Set();
   let trouble = '',
-    used = Date.now();
+    used = Date.now(),
+    tidied = 0;
   for (;;) {
     const before = busy.size;
     if (before < 3) {
@@ -128,6 +142,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       });
     }
     if (busy.size) used = Date.now();
+    // Nothing is writing there now.
+    else if (Date.now() - tidied > 1800_000) {
+      tidied = Date.now();
+      await tidy(join(homedir(), '.my-set-builder', 'lean', '.codex')).catch(() => {});
+    }
     await pause(busy.size > before ? 0 : Date.now() - used < 12 * 3600_000 ? 1500 : 5000);
   }
 }

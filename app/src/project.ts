@@ -131,6 +131,8 @@ export interface SetPlan {
   /** The picture is still being drawn. */
   pending?: boolean;
   preview?: string;
+  /** What the phone records in this set, upright, the way it gets posted. */
+  shot?: string;
   /** One-based room photo closest to the preview's camera angle. */
   roomPhoto?: number;
   previewNote?: string;
@@ -150,6 +152,8 @@ export interface SetPlan {
 }
 
 export interface Project {
+  /** The views through the phone are still being painted. A page that is open keeps looking. */
+  shooting?: boolean;
   schema: 1;
   roomId?: string;
   fallback?: 'preview';

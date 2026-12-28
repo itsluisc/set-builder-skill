@@ -11,7 +11,7 @@ export async function keep({ site, key, folder, person, name, id = basename(fold
   };
   const project = JSON.parse(await readFile(join(folder, 'project.json'), 'utf8'));
   await call('keep/' + id, JSON.stringify({ person, name, created }));
-  const files = (await readdir(folder)).filter((f) => /^(look|(photo|preview)-\d{1,2})\.jpg$/.test(f));
+  const files = (await readdir(folder)).filter((f) => /^(look|(photo|preview|shot)-\d{1,2})\.jpg$/.test(f));
   for (const file of files) await call('out/' + id + '/' + file, await readFile(join(folder, file)));
   await call('out/' + id + '/project.json', JSON.stringify({ ...project, id }));
   return files.length;

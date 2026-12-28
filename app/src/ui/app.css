@@ -383,3 +383,21 @@ button.lookCard { text-align: left; }
 .progress i { transition-duration: 1.2s; }
 .progress i[data-long] { transition: width 22s cubic-bezier(0.2, 0.7, 0.4, 1); }
 .newRoom { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--night); color: var(--cream); font-weight: 700; text-decoration: none; }
+
+/* The set through the phone, as people will see it */
+.phone { position: relative; container-type: inline-size; display: block; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border: 7px solid var(--night); border-radius: 34px; background: var(--night); color: #fff; }
+.phone > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feed { position: absolute; inset: 0; display: block; font-size: 4.6cqw; background: linear-gradient(transparent 72%, rgb(0 0 0 / 0.62)); }
+.feed .side { position: absolute; right: 4cqw; bottom: 26cqw; display: grid; gap: 6.5cqw; }
+.feed .side svg { width: 9cqw; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 1cqw rgb(0 0 0 / 0.5)); }
+.feed .handle { position: absolute; left: 5cqw; bottom: 13cqw; display: flex; align-items: center; gap: 2.4cqw; }
+.feed .handle i { width: 9cqw; height: 9cqw; border-radius: 50%; border: 0.6cqw solid #fff; background: #b9b6b1; }
+.feed .line { position: absolute; left: 5cqw; bottom: 5.5cqw; }
+.feed .titleBox { position: absolute; top: 15cqw; left: 50%; width: max-content; max-width: 80cqw; transform: translateX(-50%); padding: 2cqw 4cqw; border-radius: 2.4cqw; background: #fff; color: #111; font: 800 6.2cqw/1.15 Gabarito, sans-serif; }
+.feed .spoken { position: absolute; top: 66%; left: 0; right: 0; text-align: center; font: 800 7.4cqw/1.1 Gabarito, sans-serif; text-shadow: 0 0 1.4cqw #000, 0 0.5cqw 1cqw #000; }
+.onCamera { display: grid; gap: 10px; justify-items: center; }
+.onCamera h2, .onCamera > p { justify-self: start; }
+.onCamera .phone { max-width: 330px; }
+.views { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.views button { min-height: 44px; padding: 0 16px; border-radius: 99px; font-weight: 700; background: var(--cream); }
+.views button[aria-pressed=true] { background: var(--ink); color: var(--cream); }

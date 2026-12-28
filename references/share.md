@@ -3,8 +3,10 @@
 `scripts/page.py` turns `set.json` into one HTML file with the pictures inside. Before and after, where everything goes, the steps and the shopping list. It opens on any phone and needs no internet.
 
 ```bash
-python3 <this skill>/scripts/page.py my-room/set.json my-room/set.html
+python3 "$SKILL"/scripts/page.py my-room/set.json my-room/set.html
 ```
+
+Cannot run commands? Send the pictures and the plan as a message: the numbers, the steps, then the shopping list.
 
 **Ways to send it**
 - The file itself, by message or mail.

@@ -8,6 +8,7 @@
       "cost": "Nothing to buy",
       "before": "photo-1.jpg",
       "after": "preview-1.jpg",
+      "shot": "shot-1.jpg",
       "room": {
         "width": 9,
         "depth": 15,
@@ -104,6 +105,7 @@
       "cost": "About $120 to $300 to get it all",
       "before": "photo-1.jpg",
       "after": "preview-2.jpg",
+      "shot": "shot-2.jpg",
       "room": {
         "width": 9,
         "depth": 15,
@@ -241,6 +243,7 @@
       "cost": "About $130 to $305 to get it all",
       "before": "photo-1.jpg",
       "after": "preview-3.jpg",
+      "shot": "shot-3.jpg",
       "room": {
         "width": 9,
         "depth": 15,

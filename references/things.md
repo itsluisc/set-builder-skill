@@ -5,11 +5,13 @@ A light in the office can move to the bedroom tonight. A box of books can become
 `scripts/things.py` keeps the list in `things.json`.
 
 ```bash
-python3 <this skill>/scripts/things.py add "Small LED panel" --kind light --room office --photo photos/led.jpg
-python3 <this skill>/scripts/things.py set small-led-panel --verdict love --note "battery lasts an hour"
-python3 <this skill>/scripts/things.py move small-led-panel bedroom
-python3 <this skill>/scripts/things.py list --kind light
+python3 "$SKILL"/scripts/things.py add "Small LED panel" --kind light --room office --photo photos/led.jpg
+python3 "$SKILL"/scripts/things.py set small-led-panel --verdict love --note "battery lasts an hour"
+python3 "$SKILL"/scripts/things.py move small-led-panel bedroom
+python3 "$SKILL"/scripts/things.py list --kind light
 ```
+
+Cannot run commands? Keep the same list in the chat, and give it back whole when the person asks for it.
 
 ## Filling it
 

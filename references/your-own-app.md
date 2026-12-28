@@ -9,7 +9,17 @@
 - The [Codex CLI](https://github.com/openai/codex), signed in with ChatGPT. It plans and checks.
 - [subpowers](https://github.com/itsluisc/subpowers), signed in to ChatGPT. It paints. Grok is the spare.
 
-## At home, in one minute
+## At home
+
+First the programs, once:
+
+```bash
+brew install node imagemagick yt-dlp
+npm install -g @openai/codex
+codex login
+```
+
+Then subpowers, from [its page](https://github.com/itsluisc/subpowers). `npm run phone` tells you when one is missing.
 
 ```bash
 cd app
@@ -67,7 +77,7 @@ Open `https://YOUR-NAME.pages.dev/k/YOUR-APP-KEY` once on your phone. Keep that 
 
 ## Good to know
 
-- Three rooms are made at the same time. A plan takes about 25 seconds, pictures 60 to 100 seconds, longer when one is refused and painted again.
+- Three rooms are made at the same time. A plan takes about 25 seconds, pictures 60 to 100 seconds, longer when one is refused and painted again. Then it paints what the phone records in each set, about a minute more. If one of those is refused twice, that set goes without.
 - Photos lose their location before they leave the phone. They go to your storage, your Mac, and the AI services you signed in to. Tell people that.
 - Taking a room out of the app removes it online. A copy stays on your Mac in `~/.my-set-builder/app/.jobs` until you delete it there.
 - A shared link has no end date. A new `APP_KEY` stops all links at once, yours too.

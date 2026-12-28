@@ -6,6 +6,7 @@ import { missingFor, problemsIn, proofFor, roomStates, type Project, type SetPla
 import { savedPlace, savePlace } from '../progress';
 import { hush, onVoiceEnd, say, warmUp, type Heard } from '../voice';
 import { Back, Check, Close, Missing, Replay, SoundOff, SoundOn } from './icons';
+import { OnCamera } from './OnCamera';
 import { Picture } from './Picture';
 import { Compare, Reveal, type RoomTab } from './Compare';
 import type { Person } from '../main';
@@ -65,7 +66,7 @@ export function App() {
   }, []);
 
   // The plan opens first. The pictures join it as they are drawn.
-  const drawing = !!project?.sets.some((s) => s.pending);
+  const drawing = !!project && (!!project.shooting || project.sets.some((s) => s.pending));
   useEffect(() => {
     if (!drawing) return;
     const timer = setInterval(() => {
@@ -74,6 +75,7 @@ export function App() {
         .then(([p, job]: [Project | null, { phase: string; message: string } | null]) => {
           if (!p || problemsIn(p).length) return;
           // It stopped halfway. The plan still works, and nobody should wait for the pictures.
+          if (job?.phase === 'failed') delete p.shooting;
           if (job?.phase === 'failed') for (const s of p.sets) if (s.pending) Object.assign(s, { pending: false, previewNote: job.message });
           setProject((now) => (JSON.stringify(now) === JSON.stringify(p) ? now : p));
         })
@@ -272,6 +274,7 @@ function Placed({ project, set, leave, start, place }: { project: Project; set: 
         <p className="kicker">{set.kicker}</p>
         <h1>{set.name}</h1>
         <p>{set.pending ? 'The picture is on its way. The plan below is ready to use.' : (set.previewNote ?? set.line)}</p>
+        {set.shot && <OnCamera src={base + set.shot} name={set.name} />}
         <h2>Where everything goes</h2>
         <FloorPlan project={project} set={set} />
         <Spots spec={set.spec!} />
