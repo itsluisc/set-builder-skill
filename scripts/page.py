@@ -82,7 +82,8 @@ def as_is(path):
     elif data[:4] == b"\x89PNG":
         kept = bare_png(data), "png"
     else:
-        raise ValueError(f"{path.name}: save it as JPG or PNG, or install Pillow.")
+        print(f"{path.name}: LEFT OUT of the page. Save it as JPG or PNG, or install Pillow.", file=sys.stderr)
+        return None, ""
     print(f"{path.name}: used at full size. Install Pillow if it lies on its side.", file=sys.stderr)
     return kept
 
@@ -104,6 +105,8 @@ def picture(root, name, alt):
             data = sips_jpeg(path)
         else:
             data, kind = as_is(path)
+            if not data:
+                return ""
     else:
         with Image.open(path) as source:
             image = ImageOps.exif_transpose(source)

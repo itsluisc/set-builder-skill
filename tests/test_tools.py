@@ -160,8 +160,9 @@ class PageTests(unittest.TestCase):
             (root / "b.heic").write_bytes(b"something else")
             with mock.patch.dict(sys.modules, {"PIL": None}), mock.patch.object(page.shutil, "which", return_value=None):
                 html = page.picture(root, "a.jpg", "Room")
-                with self.assertRaisesRegex(ValueError, "JPG or PNG"):
-                    page.picture(root, "b.heic", "Room")
+                with mock.patch("sys.stderr", new_callable=io.StringIO) as said:
+                    self.assertEqual(page.picture(root, "b.heic", "Room"), "")
+                self.assertIn("b.heic: LEFT OUT", said.getvalue())
                 self.assertIn("data:image/png", page.picture(ROOT / "examples" / "demo", "after.png", "After"))
         data = base64.b64decode(html.split("base64,")[1].split('"')[0])
         self.assertNotIn(b"Exif", data)

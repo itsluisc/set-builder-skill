@@ -45,13 +45,13 @@ People may talk in a stream and send pictures over several messages. Take it all
 **4. Place everything with numbers.** Seat, camera, main light, background light, mic. Use the tool for the light. `SKILL` is the folder this file is in, such as `~/.claude/skills/set-builder` or `.agents/skills/set-builder`:
 
 ```bash
-SKILL=.agents/skills/set-builder
+SKILL="the folder this file is in"   # put the real path here
 python3 "$SKILL"/scripts/light.py --seat 6 5 --camera 6 10 --room 12 14 --side left
 ```
 
 It returns the angle, distance, height and tilt, and keeps the light inside the room. It measures from the west and north walls: say which wall that is by what is on it, such as "3 ft from the window wall". For a window add its position. The camera moves then, not the window. [references/light.md](references/light.md) explains the numbers. Cannot run it? Start with the light 45 degrees to the side of the camera line, 4 ft from the face, 6 ft high, tipped down about 27 degrees, and use "It has to fit the room" in light.md.
 
-**5. Show it.** Repaint their own photo from the same spot. [references/pictures.md](references/pictures.md) has the prompt and the check. Then paint the same set **as the phone records it**, upright, with a plain mannequin on the seat. That is the picture people decide on: it is what their followers will see. No image tool? Describe both shots, draw the floor plan and say plainly that nothing was painted.
+**5. Show it.** Repaint their own photo from the same spot. [references/pictures.md](references/pictures.md) has the prompt and the check. Then paint the same set **as the phone records it**, upright, with a plain mannequin on the seat. That is the picture people decide on: it is what their followers will see. If the set is named after something, like a skyline, that thing has to be in it. No image tool? Describe both shots, draw the floor plan and say plainly that nothing was painted.
 
 **6. Hand it over.** First the picture, then the numbers, then the steps in the order to do them, then what to buy with estimated prices. Save it as `set.json` and make the page, or give it all in the chat when you cannot run commands:
 

@@ -22,6 +22,7 @@ export function shotPrompt(project, set) {
     'Dressed in a plain dark crew neck top and plain dark trousers, no logo. ' +
     'It sits on the empty seat of the reference. ' +
     'Behind it: only what really stands behind that seat in the reference, with the same walls, window, furniture, things and colours, closer now and slightly soft, like a good phone in portrait mode. ' +
+    `The set is called "${String(set.name ?? '').replace(/[^\p{L}\p{N} ]/gu, ' ').slice(0, 60)}". If the thing it is named after stands behind or beside the seat in the reference, part of it must be in this picture, at the edge if need be. ` +
     `The light: ${set.light ? `soft main light from the ${set.light.side} of the picture, a gentle shadow on the other side of the face` : 'soft main light from one side'}, and the glow behind stays as it is. The subject stands out from the background. ` +
     (spec.mic ? 'The microphone from the reference may show low in the frame, below the chin, never over the face. ' : '') +
     'Invent no furniture, lamp, window or decor. No phone, camera, tripod or studio light in the picture. No text, no captions, no logo, no app buttons, no border. Photorealistic, like a frame of a real video.'
