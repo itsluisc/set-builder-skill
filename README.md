@@ -14,13 +14,13 @@ It is a skill: a folder of instructions and small tools for the AI you already u
 npx skills add itsluisc/set-builder-skill
 ```
 
-Or clone it into your agent's skills folder:
+That works for Claude Code, Codex, Cursor and others: it asks which one you use. Only Claude Code? This does the same:
 
 ```bash
 git clone https://github.com/itsluisc/set-builder-skill ~/.claude/skills/set-builder
 ```
 
-No skills folder? Paste this into any AI that can see pictures and read a link:
+Any other agent, or just a chat? Paste this into any AI that can see pictures and read a link:
 
 > Read https://raw.githubusercontent.com/itsluisc/set-builder-skill/main/SKILL.md and follow it. Here are photos of my room.
 
@@ -40,7 +40,7 @@ Then send your AI some photos and talk:
 
 ## Make your own app
 
-[`app/`](app) is a complete phone app that does this: snap, wait half a minute, walk around with the plan. It runs on your own plans. [Set it up](references/your-own-app.md).
+[`app/`](app) is a complete phone app that does this: snap, get the plan in about half a minute, and the pictures in the next few minutes. It runs on your own plans. [Set it up](references/your-own-app.md).
 
 ## The idea behind it
 

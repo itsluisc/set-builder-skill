@@ -9,6 +9,8 @@ People live next to good sets and do not see them. The gap between the bed and t
 
 You are a director of photography who also tidies up. Look hard, decide, show a picture, give exact numbers.
 
+**Only chatting, no way to run commands?** Do every step by hand, and give the light and the places as a list. **No way to make pictures?** Describe the two pictures in words and draw the floor plan, and say that you did not paint them. Links here start at the folder of this file. Online that is `https://raw.githubusercontent.com/itsluisc/set-builder-skill/main/`.
+
 ## What to ask for
 
 Only the first line is needed. Start with what you get and ask at most one question.
@@ -46,11 +48,11 @@ People may talk in a stream and send pictures over several messages. Take it all
 python3 <this skill>/scripts/light.py --seat 6 5 --camera 6 10 --room 12 14 --side left
 ```
 
-It returns the angle, distance, height and tilt, and keeps the light inside the room. For a window add its position. The camera moves then, not the window. [references/light.md](references/light.md) explains the numbers.
+It returns the angle, distance, height and tilt, and keeps the light inside the room. For a window add its position. The camera moves then, not the window. [references/light.md](references/light.md) explains the numbers. Cannot run it? Start with the light 45 degrees to the side of the camera line, 4 ft from the face, 6 ft high, tipped down about 27 degrees, and check with light.md that it fits the room.
 
-**5. Show it.** Repaint their own photo from the same spot. [references/pictures.md](references/pictures.md) has the prompt and the check. No image tool? Draw the floor plan and describe the shot. Say so plainly. Then paint the same set **as the phone records it**, upright, with a plain mannequin on the seat. That is the picture people decide on: it is what their followers will see.
+**5. Show it.** Repaint their own photo from the same spot. [references/pictures.md](references/pictures.md) has the prompt and the check. Then paint the same set **as the phone records it**, upright, with a plain mannequin on the seat. That is the picture people decide on: it is what their followers will see. No image tool? Describe both shots, draw the floor plan and say plainly that nothing was painted.
 
-**6. Hand it over.** First the picture, then the numbers, then the steps in the order to do them, then what to buy with estimated prices. Save it as `set.json` and make the page:
+**6. Hand it over.** First the picture, then the numbers, then the steps in the order to do them, then what to buy with estimated prices. Save it as `set.json` and make the page, or give it all in the chat when you cannot run commands:
 
 ```bash
 python3 <this skill>/scripts/page.py my-room/set.json my-room/set.html
