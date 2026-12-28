@@ -9,7 +9,17 @@
 - The [Codex CLI](https://github.com/openai/codex), signed in with ChatGPT. It plans and checks.
 - [subpowers](https://github.com/itsluisc/subpowers), signed in to ChatGPT. It paints. Grok is the spare.
 
-## At home, in one minute
+## At home
+
+First the programs, once:
+
+```bash
+brew install node imagemagick yt-dlp
+npm install -g @openai/codex
+codex login
+```
+
+Then subpowers, from [its page](https://github.com/itsluisc/subpowers). `npm run phone` tells you when one is missing.
 
 ```bash
 cd app

@@ -42,20 +42,21 @@ People may talk in a stream and send pictures over several messages. Take it all
 - **Closest to the look.** Work out what makes that set recognisable, above all what is behind the person. Rebuild it with things they own, then buy at most three things. Never copy a person, a logo or words.
 - **The best this room can do.** Buy at most four things.
 
-**4. Place everything with numbers.** Seat, camera, main light, background light, mic. Use the tool for the light:
+**4. Place everything with numbers.** Seat, camera, main light, background light, mic. Use the tool for the light. `SKILL` is the folder this file is in, such as `~/.claude/skills/set-builder` or `.agents/skills/set-builder`:
 
 ```bash
-python3 <this skill>/scripts/light.py --seat 6 5 --camera 6 10 --room 12 14 --side left
+SKILL=.agents/skills/set-builder
+python3 "$SKILL"/scripts/light.py --seat 6 5 --camera 6 10 --room 12 14 --side left
 ```
 
-It returns the angle, distance, height and tilt, and keeps the light inside the room. For a window add its position. The camera moves then, not the window. [references/light.md](references/light.md) explains the numbers. Cannot run it? Start with the light 45 degrees to the side of the camera line, 4 ft from the face, 6 ft high, tipped down about 27 degrees, and check with light.md that it fits the room.
+It returns the angle, distance, height and tilt, and keeps the light inside the room. It measures from the west and north walls: say which wall that is by what is on it, such as "3 ft from the window wall". For a window add its position. The camera moves then, not the window. [references/light.md](references/light.md) explains the numbers. Cannot run it? Start with the light 45 degrees to the side of the camera line, 4 ft from the face, 6 ft high, tipped down about 27 degrees, and use "It has to fit the room" in light.md.
 
 **5. Show it.** Repaint their own photo from the same spot. [references/pictures.md](references/pictures.md) has the prompt and the check. Then paint the same set **as the phone records it**, upright, with a plain mannequin on the seat. That is the picture people decide on: it is what their followers will see. No image tool? Describe both shots, draw the floor plan and say plainly that nothing was painted.
 
 **6. Hand it over.** First the picture, then the numbers, then the steps in the order to do them, then what to buy with estimated prices. Save it as `set.json` and make the page, or give it all in the chat when you cannot run commands:
 
 ```bash
-python3 <this skill>/scripts/page.py my-room/set.json my-room/set.html
+python3 "$SKILL"/scripts/page.py my-room/set.json my-room/set.html
 ```
 
 **7. Iterate.** "Move the chair", "warmer", "I do not own that lamp". Change one thing, keep the rest, keep the old version. Name versions so they can go back.
@@ -84,6 +85,6 @@ my-sets/
     set.html             the page to open or send
 ```
 
-Run the tools from that folder, with the full path to this skill, for example `python3 ~/.claude/skills/set-builder/scripts/things.py list`. What someone owns and what their home looks like never goes into the skill folder.
+Run the tools from that folder, with `SKILL` set to the full path of this skill, for example `python3 "$SKILL"/scripts/things.py list`. What someone owns and what their home looks like never goes into the skill folder.
 
 `examples/demo/set.json` and `examples/kitchen/set.json` show the fields.

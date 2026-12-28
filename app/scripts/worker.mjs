@@ -501,6 +501,7 @@ export async function buildRoom({ folder, id, job, report, publish = async () =>
     project.look = { file: 'look.jpg', line: maybe(plan.look, 160), ...(frame && { url: frame.url, source: words(frame.title || 'YouTube', 90) }) };
   }
   for (const set of project.sets) set.pending = true;
+  project.shooting = true;
   await publish(project);
   clock('plan on the phone');
   await report('drawing', 'Your plan is ready. Drawing the pictures');
@@ -595,6 +596,7 @@ export async function buildRoom({ folder, id, job, report, publish = async () =>
         .catch((e) => console.log(new Date().toISOString(), id, 'no camera picture ' + (i + 1) + ':', e.message)),
     ),
   );
+  delete project.shooting;
   await publish(project);
   clock('camera pictures');
   return project;

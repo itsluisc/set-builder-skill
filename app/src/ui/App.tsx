@@ -66,7 +66,7 @@ export function App() {
   }, []);
 
   // The plan opens first. The pictures join it as they are drawn.
-  const drawing = !!project?.sets.some((s) => s.pending);
+  const drawing = !!project && (!!project.shooting || project.sets.some((s) => s.pending));
   useEffect(() => {
     if (!drawing) return;
     const timer = setInterval(() => {
@@ -75,6 +75,7 @@ export function App() {
         .then(([p, job]: [Project | null, { phase: string; message: string } | null]) => {
           if (!p || problemsIn(p).length) return;
           // It stopped halfway. The plan still works, and nobody should wait for the pictures.
+          if (job?.phase === 'failed') delete p.shooting;
           if (job?.phase === 'failed') for (const s of p.sets) if (s.pending) Object.assign(s, { pending: false, previewNote: job.message });
           setProject((now) => (JSON.stringify(now) === JSON.stringify(p) ? now : p));
         })

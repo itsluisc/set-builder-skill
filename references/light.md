@@ -14,6 +14,15 @@ Start here every time. Then turn it a little and look at the face.
 
 "Left" and "right" are always as seen from behind the camera.
 
+**It has to fit the room.** Draw the room from above and mark the seat and the camera. Put the light 45 degrees to one side of the line from seat to camera, 4 ft from the face. Is that spot in a wall, or closer than half a foot to one? Then, in this order:
+
+1. Keep 4 ft and try 40, 50, 35, 55 and 30 degrees.
+2. Come closer, 3.5, 3, then 2.5 ft, with the same angles each time.
+3. Try the other side of the camera.
+4. Still no room: put it as close to that spot as the wall allows, and say so.
+
+Closer than 4 ft, tilt it down more: about 30 degrees at 3.5 ft, 34 at 3 ft, 39 at 2.5 ft. Then say where it stands from two walls, and name each wall by what is on it.
+
 **A window as the main light.** Only in daylight, seat 3 to 6 ft from it, window to the side of the face. It cannot move, so turn the seat and camera until it is 35 to 60 degrees off the camera line. Never have it behind the person.
 
 **One little light only.** Use it on the face. Get the glow behind from a lamp they own.

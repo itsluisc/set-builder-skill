@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -37,18 +38,53 @@ def sips_jpeg(path):
         subprocess.run(["sips", "-Z", "1400", "-s", "format", "jpeg", str(path),
                         "--out", str(out)], check=True, stdout=subprocess.DEVNULL)
         data = out.read_bytes()
-    # Drop application and comment markers before the JPEG scan.
-    clean = bytearray(data[:2])
-    pos = 2
+    return bare_jpeg(data)
+
+
+def bare_jpeg(data):
+    """The same picture without its notes: place, date, camera."""
+    if data[:2] != b"\xff\xd8":
+        raise ValueError("Not a JPEG.")
+    # Keep only what draws the picture, and stop at its end: phones hide a second picture, with the place in it, behind it.
+    clean, pos = bytearray(data[:2]), 2
     while pos + 4 <= len(data) and data[pos] == 255:
         marker = data[pos + 1]
-        if marker == 0xda:
-            return clean + data[pos:]
         end = pos + 2 + int.from_bytes(data[pos+2:pos+4], "big")
+        if marker == 0xda:
+            while end + 1 < len(data) and (data[end] != 255 or data[end+1] in (0, 255) or 0xd0 <= data[end+1] <= 0xd7):
+                end += 1
         if not (0xe0 <= marker <= 0xef or marker == 0xfe):
             clean.extend(data[pos:end])
         pos = end
-    raise ValueError("Could not read the resized picture.")
+        if data[pos:pos+2] == b"\xff\xd9":
+            return bytes(clean) + b"\xff\xd9"
+    raise ValueError("Could not read the picture.")
+
+
+def bare_png(data):
+    """The same picture without its notes."""
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("Not a PNG.")
+    clean, pos = bytearray(data[:8]), 8
+    while pos + 12 <= len(data):
+        end = pos + 12 + int.from_bytes(data[pos:pos+4], "big")
+        if data[pos+4:pos+8] in (b"IHDR", b"PLTE", b"tRNS", b"IDAT", b"IEND", b"sRGB", b"gAMA"):
+            clean.extend(data[pos:end])
+        pos = end
+    return bytes(clean)
+
+
+def as_is(path):
+    """Nothing here can resize pictures. Use them the way they are, without their notes."""
+    data = path.read_bytes()
+    if data[:2] == b"\xff\xd8":
+        kept = bare_jpeg(data), "jpeg"
+    elif data[:4] == b"\x89PNG":
+        kept = bare_png(data), "png"
+    else:
+        raise ValueError(f"{path.name}: save it as JPG or PNG, or install Pillow.")
+    print(f"{path.name}: used at full size. Install Pillow if it lies on its side.", file=sys.stderr)
+    return kept
 
 
 def picture(root, name, alt):
@@ -57,6 +93,7 @@ def picture(root, name, alt):
     path = (root / name).resolve()
     if not path.is_file():
         return ""
+    kind = "jpeg"
     try:
         from PIL import Image, ImageOps
     except ImportError:
@@ -66,7 +103,7 @@ def picture(root, name, alt):
         elif shutil.which("sips"):
             data = sips_jpeg(path)
         else:
-            raise ValueError("Use Pillow, magick or sips to resize pictures.")
+            data, kind = as_is(path)
     else:
         with Image.open(path) as source:
             image = ImageOps.exif_transpose(source)
@@ -76,7 +113,7 @@ def picture(root, name, alt):
             image.info.clear()
             image.save(out, "JPEG", quality=86)
             data = out.getvalue()
-    return f'<img alt="{esc(alt)}" src="data:image/jpeg;base64,{base64.b64encode(data).decode()}">'
+    return f'<img alt="{esc(alt)}" src="data:image/{kind};base64,{base64.b64encode(data).decode()}">'
 
 
 def comparison(root, scene):

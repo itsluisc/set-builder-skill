@@ -347,6 +347,8 @@ if (args[0]==='exec') {
   }
   expect(problemsIn(result)).toEqual([]);
   expect(published[0].sets.every((s) => s.pending && !s.preview)).toBe(true); // the plan comes first
+  // A page that is open keeps looking until the last picture is in.
+  expect(published.map((p) => !!p.shooting)).toEqual([true, true, true, true, false]);
   expect(published).toHaveLength(5); // three pictures, then the views through the phone together
   expect(result.look.file).toBe('look.jpg');
   const files = await readdir(jobsDir);

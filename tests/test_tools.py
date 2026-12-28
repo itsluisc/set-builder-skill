@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from scripts.light import place
 from scripts.page import render
@@ -145,6 +146,27 @@ class PageTests(unittest.TestCase):
         for scene in data["sets"]:
             scene["shot"] = "not-there.jpg"
         self.assertNotIn("How it looks when you post it.", render(data, kitchen))
+
+    def test_page_with_nothing_installed(self):
+        """Plain Python, no picture tool: the page still has its pictures, and none of their notes."""
+        from scripts import page
+        kitchen = ROOT / "examples" / "kitchen"
+        real = (kitchen / "shot-1.jpg").read_bytes()
+        note = b"\xff\xe1\x00\x10Exif GPS SECRET"[:18]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            # A note in front, and a second picture with its own note behind, the way phones save them.
+            (root / "a.jpg").write_bytes(real[:2] + note + real[2:] + real[:2] + note + real[2:])
+            (root / "b.heic").write_bytes(b"something else")
+            with mock.patch.dict(sys.modules, {"PIL": None}), mock.patch.object(page.shutil, "which", return_value=None):
+                html = page.picture(root, "a.jpg", "Room")
+                with self.assertRaisesRegex(ValueError, "JPG or PNG"):
+                    page.picture(root, "b.heic", "Room")
+                self.assertIn("data:image/png", page.picture(ROOT / "examples" / "demo", "after.png", "After"))
+        data = base64.b64decode(html.split("base64,")[1].split('"')[0])
+        self.assertNotIn(b"Exif", data)
+        self.assertEqual(data.count(b"\xff\xd9"), 1)
+        self.assertAlmostEqual(len(data), len(real), delta=200)
 
 
 if __name__ == "__main__":

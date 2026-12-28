@@ -1,5 +1,6 @@
 // Opens Build Mode on your iPhone. The phone must be on the same Wi-Fi as this Mac, or on your Tailscale.
 // Nothing goes on the public internet. Stop it with Control C.
+import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
@@ -7,6 +8,18 @@ import { fileURLToPath } from 'node:url';
 import qr from 'qrcode-terminal';
 import { buildRoom } from './worker.mjs';
 import { serve } from './server.mjs';
+
+// Better to hear it now than after someone sent their room.
+const missing = [
+  ['codex', 'npm install -g @openai/codex, then: codex login'],
+  ['subpowers', 'https://github.com/itsluisc/subpowers'],
+  ['magick', 'brew install imagemagick'],
+  ['yt-dlp', 'brew install yt-dlp'],
+].filter(([name]) => spawnSync('/usr/bin/which', [name]).status);
+if (missing.length) {
+  console.error('\nInstall this first:\n' + missing.map(([name, how]) => `  ${name}: ${how}`).join('\n') + '\n');
+  process.exit(1);
+}
 
 const app = fileURLToPath(new URL('..', import.meta.url));
 const keyFile = `${app}.phone-key`;

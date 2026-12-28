@@ -152,6 +152,8 @@ export interface SetPlan {
 }
 
 export interface Project {
+  /** The views through the phone are still being painted. A page that is open keeps looking. */
+  shooting?: boolean;
   schema: 1;
   roomId?: string;
   fallback?: 'preview';
