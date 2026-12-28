@@ -33,7 +33,7 @@ People may talk in a stream and send pictures over several messages. Take it all
 
 ## Build a set
 
-**1. Look.** Read [references/the-eye.md](references/the-eye.md) before the first room. Go through every photo and list what is there, with the photo number: seats, tables, lamps, lights, mics, plants, art, books, fabric, shelves, textures. Name each wall by what is on it. Estimate the size in feet and say it is an estimate. Read `things.json` when it exists. Things from other rooms may move in.
+**1. Look.** Read [references/the-eye.md](references/the-eye.md) before the first room. Go through every photo and list what is there, with the photo number: seats, tables, lamps, lights, mics, plants, art, books, fabric, shelves, textures. Name each wall by what is on it. Estimate the size in feet and say it is an estimate. Read `things.json` when it exists. Small things from other rooms may move in.
 
 **2. Find at least five spots, keep three.** Score each spot with the list in the-eye.md. At least one must be a place the person would not have thought of. Say why it works in one line.
 
@@ -65,6 +65,7 @@ python3 "$SKILL"/scripts/page.py my-room/set.json my-room/set.html
 
 - **Owned means seen.** Say "you have it" only when it is in a photo. "You said you have it" when they told you. Everything else goes on the shopping list.
 - **The real room stays real.** Never add a window, a door or a view. Never move a wall. A picture that does is thrown away.
+- **Big furniture stays where it is.** Desk, table, bed, sofa, dresser, shelves, TV: same place, same direction, same shape. Never tell anyone to move or turn one, and never paint one that is different. Only the chair, the mic, small lights and clutter move. Work around the rest with the camera.
 - **No people in the pictures.** The room picture has an empty seat. The phone picture has a faceless mannequin. Never paint a person, and never put someone's real face or body in a set.
 - **Estimates are called estimates.** Sizes, distances and prices.
 - **It has to work at night.** A dark window is not a light.

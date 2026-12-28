@@ -315,7 +315,7 @@ const mode='${mode}';
 if (args[0]==='exec') {
   const output=args[args.indexOf('--output-last-message')+1];
   fs.writeFileSync(output+'.prompt',fs.readFileSync(0,'utf8'));
-  const yes={sameRoom:true,empty:true,natural:true,complete:true,framed:true,sameSet:true,clean:true,reason:'fine'};
+  const yes={sameRoom:true,empty:true,furniture:true,natural:true,complete:true,framed:true,sameSet:true,clean:true,reason:'fine'};
   if (output.includes('analysis')) {
     const plan=JSON.parse(fs.readFileSync('fixture.json'));
     fs.writeFileSync(output,JSON.stringify(mode==='replan'&&!output.includes('retry')?{...plan,width:1}:plan));
@@ -450,4 +450,13 @@ it('hands no key to the helpers and only uses painters that cannot run commands'
   for (const name of ['WORKER_KEY', 'APP_KEY', 'SITE', 'OPENAI_API_KEY']) expect(hidden.test(name)).toBe(true);
   for (const name of ['PATH', 'HOME', 'WEBSITE_THEME']) expect(hidden.test(name)).toBe(false);
   expect(/const painters = \[(.*?)\]/.exec(source)[1]).toBe("'chatgpt', 'chatgpt', 'grok'");
+});
+
+it('never tells anyone to move or turn their desk', () => {
+  const data = plan();
+  data.things.push({ item: 'Black standing desk', photo: 1, big: true });
+  data.ideas[0].moves[0] = { ...data.ideas[0].moves[0], title: 'Turn your desk', item: 'Black standing desk', photo: 1, source: 'photo' };
+  expect(() => make(data)).toThrow('big furniture stays');
+  data.ideas[0].moves[0].title = 'Clear the desk';
+  expect(() => make(data)).not.toThrow();
 });
