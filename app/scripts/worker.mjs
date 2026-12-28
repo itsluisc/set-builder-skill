@@ -262,7 +262,8 @@ export function faceTheWindow({ seat, camera, width, depth, fixed }) {
 
 /** The furniture in a photo that stays where it is. */
 const bigIn = (plan, photo) => [...new Set(plan.things.filter((t) => t.big && t.photo === photo).map((t) => maybe(t.item, 60)).filter(Boolean))];
-const SHIFT = /^(move|turn|slide|push|pull|rotate|angle|shift|swing|bring|drag|spin|swap|place|put|set)\b/i;
+// Turning a TV off, putting clutter away or setting a desk up moves nothing.
+const SHIFT = /^(?!turn (on|off)\b|turn\b.* (on|off)$|put away\b|set up\b)(move|turn|slide|push|pull|rotate|angle|shift|swing|bring|drag|spin|swap|place|put|set)\b/i;
 
 // No model-authored paths, links, ids, executable fields or ownership flags.
 export function makeProject(id, job, plan) {
@@ -563,7 +564,7 @@ export async function buildRoom({ folder, id, job, report, publish = async () =>
         'check-' + label,
         verdict,
         'Picture 1 is a real room. Picture 2 is a painted preview of the same room set up for filming. A chair, stool or mic in another place, cleared clutter, new lights, small decor and another mood are fine, and so is a slightly different crop. ' +
-          'furniture: they will copy this in the real room, so be strict. Go through every desk, table, bed, sofa, dresser, shelf, cabinet, storage box, clothes rail and TV that shows in picture 1, one by one' + (heavy.length ? ', at least these: ' + heavy.join(', ') : '') + '. false if one of them in picture 2 stands in another place, is turned, has another outline, number of corners, size, legs, material or colour, was emptied of its clothes or shoes, or is gone. Also false if picture 2 shows such a piece that picture 1 does not show there. A desk that is wedge shaped, or that now faces the camera, is false. Things lying on it may be cleared. Where a person, a chair or clutter hides part of a piece in picture 1, nobody knows that part: never call it false for that part, judge only the edges you can see in both. ' +
+          'furniture: they will copy this in the real room, so be strict. Go through every desk, big table, bed, sofa, dresser, shelf, cabinet, storage box, clothes rail and TV that shows in picture 1, one by one' + (heavy.length ? ', at least these: ' + heavy.join(', ') : '') + '. false if one of them in picture 2 stands in another place, is turned, has another outline, number of corners, size, legs, material or colour, was emptied of its clothes or shoes, or is gone. Also false if picture 2 shows such a piece that picture 1 does not show there. A desk that is wedge shaped, or that now faces the camera, is false. Things lying on it may be cleared. A chair, stool, armchair, small side table or folding tray may stand anywhere, that is never a reason for false. Where a person, a chair or clutter hides part of a piece in picture 1, nobody knows that part: never call it false for that part, judge only the edges you can see in both. ' +
           'sameRoom: false if a wall, door, window, arch or opening is missing, added or in another place, if the view outside a window was invented, or if it is another room. empty: false if any person or body part shows. natural: false if objects float, melt or are impossible. complete: false if one of these is missing from picture 2: ' +
           (must.join(', ') || 'a seat') +
           (i ? '' : ', or if picture 2 has a mic, a light, big furniture or decor that is neither listed here nor in the other pictures. These are fine too, they are theirs: ' + (theirs.join(', ') || 'nothing more') + ', and stands and cables') +

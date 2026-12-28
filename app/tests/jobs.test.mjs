@@ -457,6 +457,8 @@ it('never tells anyone to move or turn their desk', () => {
   data.things.push({ item: 'Black standing desk', photo: 1, big: true });
   data.ideas[0].moves[0] = { ...data.ideas[0].moves[0], title: 'Turn your desk', item: 'Black standing desk', photo: 1, source: 'photo' };
   expect(() => make(data)).toThrow('big furniture stays');
-  data.ideas[0].moves[0].title = 'Clear the desk';
-  expect(() => make(data)).not.toThrow();
+  for (const title of ['Clear the desk', 'Turn off the desk', 'Turn the desk light off', 'Put away desk clutter', 'Set up your desk']) {
+    data.ideas[0].moves[0].title = title;
+    expect(() => make(data)).not.toThrow();
+  }
 });
