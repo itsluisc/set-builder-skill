@@ -136,6 +136,16 @@ class PageTests(unittest.TestCase):
             self.assertIn(part, html)
         self.assertFalse("http://" in html or "https://" in html)
 
+    def test_phone_picture(self):
+        kitchen = ROOT / "examples" / "kitchen"
+        data = json.loads((kitchen / "set.json").read_bytes())
+        html = render(data, kitchen)
+        self.assertEqual(html.count("How it looks when you post it."), 3)
+        self.assertIn("What the phone records: " + data["sets"][0]["name"], html)
+        for scene in data["sets"]:
+            scene["shot"] = "not-there.jpg"
+        self.assertNotIn("How it looks when you post it.", render(data, kitchen))
+
 
 if __name__ == "__main__":
     unittest.main()

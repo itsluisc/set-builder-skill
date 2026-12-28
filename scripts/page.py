@@ -162,6 +162,9 @@ def group(title, body, element="ul"):
 def scene_html(root, scene, index):
     body = tag("small", scene.get("kicker")) + tag("h2", scene.get("name"))
     body += tag("p", scene.get("line")) + tag("b", scene.get("cost")) + comparison(root, scene)
+    shot = picture(root, scene.get("shot"), f"What the phone records: {scene.get('name') or 'this set'}")
+    if shot:
+        body += f'<div class="phone">{shot}<p><b>How it looks when you post it.</b> This is what the phone records from the camera spot.</p></div>'
     spots = [s for s in scene.get("spots") or [] if s and set(s) - {"id"}]
     drawing = plan(scene, spots)
     light = scene.get("light") or {}
@@ -209,6 +212,7 @@ input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#a8500c}
 nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{background:#2b1c08;color:#fff4dc;padding:11px 18px;border-radius:99px;text-decoration:none}
 summary{font-weight:900;font-size:20px;background:#2b1c08;color:#fff4dc;border-radius:14px;padding:15px 18px;margin:18px 0 8px;cursor:pointer}section{scroll-margin-top:12px}
 @media(min-width:760px){.layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}.layout>div{grid-row:1/3}.layout h3,.layout ol{margin:0}}
+.phone{display:grid;gap:14px;justify-items:center;margin:22px 0}.phone img{width:min(100%,300px);margin:0;border:7px solid #2b1c08;border-radius:34px}
 @media(prefers-reduced-motion:reduce){*{transition:none;animation:none}}
 """
 SCRIPT = """

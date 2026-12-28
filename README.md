@@ -2,7 +2,7 @@
 
 **Turn the room you have into a place worth filming in.**
 
-![A small kitchen, before and after](examples/before-and-after.jpg)
+![A small kitchen: today, as a set, and as your phone records it](examples/before-and-after.jpg)
 
 Snap your room. Say what gear you have. Name a show you love. Your AI finds the corner you never noticed, puts the light at an exact angle and shows you your own room as a set. Then it tells you what to move, step by step.
 
@@ -20,6 +20,10 @@ Or clone it into your agent's skills folder:
 git clone https://github.com/itsluisc/set-builder-skill ~/.claude/skills/set-builder
 ```
 
+No skills folder? Paste this into any AI that can see pictures and read a link:
+
+> Read https://raw.githubusercontent.com/itsluisc/set-builder-skill/main/SKILL.md and follow it. Here are photos of my room.
+
 Then send your AI some photos and talk:
 
 > Here is my bedroom. I have a Shure mic and one little light. I want it to feel like my favourite podcast. I hate the left monitor.
@@ -29,6 +33,7 @@ Then send your AI some photos and talk:
 - **Three sets for every room.** With what you have, closest to the look you want, and the best this room can do.
 - **Exact places.** Seat, camera, light and mic on a floor plan. "45 degrees to the left, 4 ft from the face, 6 ft high."
 - **Your room, repainted.** Same walls, same windows, nobody in it.
+- **The video before you film it.** The same set through your phone, upright, the way it looks when you post it.
 - **A page to send.** Before and after, steps and shopping list in one file. Download [the example](examples/kitchen/set.html) and open it.
 - **Clean my room.** Desk, cables, books, drives. Sorted so that every direction can be filmed.
 - **Your things, remembered.** Lights, cameras, tripods and props, and where they are.

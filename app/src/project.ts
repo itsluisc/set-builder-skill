@@ -131,6 +131,8 @@ export interface SetPlan {
   /** The picture is still being drawn. */
   pending?: boolean;
   preview?: string;
+  /** What the phone records in this set, upright, the way it gets posted. */
+  shot?: string;
   /** One-based room photo closest to the preview's camera angle. */
   roomPhoto?: number;
   previewNote?: string;

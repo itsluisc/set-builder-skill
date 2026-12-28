@@ -19,6 +19,16 @@ Use the image tool this agent has: ChatGPT images, Gemini, Grok or another one. 
 - When they own no mic, say "Show no microphone".
 - For the version with what they have, add: "They own nothing else. Do not add any chair, lamp, plant or decoration."
 
+## Then show the video they will get
+
+The first picture is the room from across the room. People cannot see their own video in that. So paint one more per set: what the phone records from the camera spot. Give the finished set picture as the reference and ask:
+
+> This photo shows a filming set from across the room. Make the picture the filming phone records: a still from a finished talking video, upright, 9:16. The phone stands [feet] in front of the seat at eye height, on 2x. In it: one smooth, faceless, light grey shop mannequin on that seat, facing the lens, from the waist up, dressed in a plain dark top, whole head in the picture, eyes a third down from the top. Behind it: only what really stands behind that seat in the photo, same walls, window, furniture and colours, closer and slightly soft. Soft main light from the [left or right]. Invent no furniture, lamp, window or decor. No phone, tripod or studio light in the picture. No text.
+
+- Always a mannequin, never a made-up person and never their face on someone else's body.
+- Check it: upright, one mannequin with its whole head, the same background as the set, nothing invented. Wrong: once more, then leave it out and say so.
+- Save it next to the other pictures and put its name in `shot` in `set.json`. The page shows it in a phone.
+
 ## Check before showing
 
 Put both pictures side by side and look.

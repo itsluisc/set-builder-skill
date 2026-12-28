@@ -315,7 +315,7 @@ const mode='${mode}';
 if (args[0]==='exec') {
   const output=args[args.indexOf('--output-last-message')+1];
   fs.writeFileSync(output+'.prompt',fs.readFileSync(0,'utf8'));
-  const yes={sameRoom:true,empty:true,natural:true,complete:true,reason:'fine'};
+  const yes={sameRoom:true,empty:true,natural:true,complete:true,framed:true,sameSet:true,clean:true,reason:'fine'};
   if (output.includes('analysis')) {
     const plan=JSON.parse(fs.readFileSync('fixture.json'));
     fs.writeFileSync(output,JSON.stringify(mode==='replan'&&!output.includes('retry')?{...plan,width:1}:plan));
@@ -347,23 +347,24 @@ if (args[0]==='exec') {
   }
   expect(problemsIn(result)).toEqual([]);
   expect(published[0].sets.every((s) => s.pending && !s.preview)).toBe(true); // the plan comes first
-  expect(published).toHaveLength(4);
+  expect(published).toHaveLength(5); // three pictures, then the views through the phone together
   expect(result.look.file).toBe('look.jpg');
   const files = await readdir(jobsDir);
   for (const [i, set] of result.sets.entries()) {
     const missing = mode === 'unavailable' || (mode === 'people' && i === 1);
     expect(set.preview).toBe(missing ? undefined : 'preview-' + (i + 1) + '.jpg');
     expect(files.includes('preview-' + (i + 1) + '.jpg')).toBe(!missing);
+    expect(set.shot).toBe(missing ? undefined : 'shot-' + (i + 1) + '.jpg');
     if (missing) expect(set.previewNote).toBe('No picture yet, the plan is ready');
   }
   const calls = (await readFile(join(jobsDir, 'calls.jsonl'), 'utf8')).trim().split('\n').map((s) => JSON.parse(s));
   const drawn = calls.filter((c) => c[0] === 'image');
-  if (mode === 'pass') expect(drawn).toHaveLength(3);
+  if (mode === 'pass') expect(drawn.map((c) => /shot|drawing/.exec(c[2])[0]).sort()).toEqual(['drawing', 'drawing', 'drawing', 'shot', 'shot', 'shot']);
   if (mode === 'second go') expect(drawn.find((c) => c[2].includes('drawing-2-2-'))[1]).toContain('Moved the window');
   if (mode === 'spare') expect(drawn.filter((c) => c[2].includes('drawing-2-'))).toHaveLength(2); // one more go, then good enough
   if (mode === 'people') expect(drawn.filter((c) => c[2].includes('drawing-2-'))).toHaveLength(3);
   if (mode === 'replan') expect(await readFile(join(jobsDir, 'analysis-retry.json.prompt'), 'utf8')).toContain('refused: give a room 4 to 120 feet');
-  for (const c of drawn) {
+  for (const c of drawn.filter((c) => c[2].includes('drawing'))) {
     expect(c[1]).toContain('Nobody is in the picture');
     // What they have is drawn from their room alone. The wanted look only joins the other two.
     expect(c.includes(join(jobsDir, 'look.jpg'))).toBe(!c[2].includes('drawing-1-'));

@@ -1,7 +1,7 @@
 // New rooms, online. The phone leaves its pictures in private storage (R2). The Mac collects them, designs the
 // sets and brings the results back. The Mac only makes outgoing calls, so nothing on it is open to the internet.
 const ID = /^job-[a-f0-9-]{36}$/;
-const OUTPUT = /^(project\.json|look\.jpg|(?:photo|preview)-\d{1,2}\.jpg)$/;
+const OUTPUT = /^(project\.json|look\.jpg|(?:photo|preview|shot)-\d{1,2}\.jpg)$/;
 const FINAL = ['ready', 'failed'];
 const MB = 1024 * 1024;
 const AWAKE = 90_000;

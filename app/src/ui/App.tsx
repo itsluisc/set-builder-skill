@@ -6,6 +6,7 @@ import { missingFor, problemsIn, proofFor, roomStates, type Project, type SetPla
 import { savedPlace, savePlace } from '../progress';
 import { hush, onVoiceEnd, say, warmUp, type Heard } from '../voice';
 import { Back, Check, Close, Missing, Replay, SoundOff, SoundOn } from './icons';
+import { OnCamera } from './OnCamera';
 import { Picture } from './Picture';
 import { Compare, Reveal, type RoomTab } from './Compare';
 import type { Person } from '../main';
@@ -272,6 +273,7 @@ function Placed({ project, set, leave, start, place }: { project: Project; set: 
         <p className="kicker">{set.kicker}</p>
         <h1>{set.name}</h1>
         <p>{set.pending ? 'The picture is on its way. The plan below is ready to use.' : (set.previewNote ?? set.line)}</p>
+        {set.shot && <OnCamera src={base + set.shot} name={set.name} />}
         <h2>Where everything goes</h2>
         <FloorPlan project={project} set={set} />
         <Spots spec={set.spec!} />

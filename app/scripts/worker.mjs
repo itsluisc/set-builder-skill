@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { problemsIn } from '../src/project.ts';
 import { cleanImage, readJSON, noPicture, smallImage } from './jobs.mjs';
 import { findLook, OURS } from './look.mjs';
+import { takeShot } from './shot.mjs';
 
 const string = { type: 'string' },
   number = { type: 'number' },
@@ -68,7 +69,7 @@ Plain short words. No long dashes. Never name a person.`;
 /** An empty home for the helpers, with the same ChatGPT sign-in. In the real one each start reads every skill on the
  *  Mac, and a few rooms at once brought it to its knees. The sign-in is a link, so a renewed one reaches the real file. */
 let lean;
-function leanHome() {
+export function leanHome() {
   lean ??= (async () => {
     if (process.env.SET_BUILDER_FULL_HOME) return {};
     const home = join(homedir(), '.my-set-builder', 'lean');
@@ -84,7 +85,7 @@ function leanHome() {
 }
 
 /** Runs a program in its own group, so stopping it also stops whatever it started. */
-function run(cmd, args, cwd, { input = '', seconds = 170, signal, env: extra } = {}) {
+export function run(cmd, args, cwd, { input = '', seconds = 170, signal, env: extra } = {}) {
   // Helpers never see a key, this app's own included.
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/(WORKER_KEY|APP_KEY|^SITE$|API_KEY|ACCESS_TOKEN|AUTH_TOKEN|BASE_URL|PROVIDER_KEY)/i.test(k)));
   return new Promise((resolve, reject) => {
@@ -152,7 +153,7 @@ export function firstGood(tries, at) {
 // The quickest mind first. A second one starts if it is slow or stops. Change them here or in the environment.
 const planners = (process.env.SET_BUILDER_PLANNERS ?? 'gpt-6.2-sol:ultrafast,default:fast').split(',').map((s) => s.split(':'));
 
-async function analyze(folder, label, shape, prompt, files, { slow = 40, seconds = 120, signal } = {}) {
+export async function analyze(folder, label, shape, prompt, files, { slow = 40, seconds = 120, signal } = {}) {
   const spec = join(folder, label + '-schema.json');
   await writeFile(spec, JSON.stringify(shape));
   const ask = ([model, tier], i) => async (stopped) => {
@@ -585,5 +586,16 @@ export async function buildRoom({ folder, id, job, report, publish = async () =>
   // Wait for every picture, even when one of them breaks, so nothing writes into this folder afterwards.
   const broke = (await Promise.allSettled([0, 1, 2].map(draw))).find((r) => r.status === 'rejected');
   if (broke) throw broke.reason;
+  // Last, what the phone records in each set. The plan and the pictures are already on the screen.
+  await report('drawing', 'Now the view through your phone');
+  await Promise.all(
+    project.sets.map((set, i) =>
+      takeShot({ folder, project, n: i + 1 })
+        .then((ok) => ok && (set.shot = 'shot-' + (i + 1) + '.jpg'))
+        .catch((e) => console.log(new Date().toISOString(), id, 'no camera picture ' + (i + 1) + ':', e.message)),
+    ),
+  );
+  await publish(project);
+  clock('camera pictures');
   return project;
 }

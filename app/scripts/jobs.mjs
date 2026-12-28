@@ -172,7 +172,7 @@ export async function jobsAt(root, dir, worker) {
       jobs.delete(id);
     },
     file(path) {
-      const m = /^projects\/(job-[a-f0-9-]{36})\/(project\.json|look\.jpg|(?:photo|preview)-\d{1,2}\.jpg)$/.exec(path);
+      const m = /^projects\/(job-[a-f0-9-]{36})\/(project\.json|look\.jpg|(?:photo|preview|shot)-\d{1,2}\.jpg)$/.exec(path);
       return m && (jobs.get(m[1])?.phase === 'ready' || jobs.get(m[1])?.plan) ? join(dir, m[1], m[2]) : null;
     },
     async api(req, path, id = 'job-' + randomUUID(), owner = undefined) {

@@ -48,7 +48,7 @@ python3 <this skill>/scripts/light.py --seat 6 5 --camera 6 10 --room 12 14 --si
 
 It returns the angle, distance, height and tilt, and keeps the light inside the room. For a window add its position. The camera moves then, not the window. [references/light.md](references/light.md) explains the numbers.
 
-**5. Show it.** Repaint their own photo from the same spot. [references/pictures.md](references/pictures.md) has the prompt and the check. No image tool? Draw the floor plan and describe the shot. Say so plainly.
+**5. Show it.** Repaint their own photo from the same spot. [references/pictures.md](references/pictures.md) has the prompt and the check. No image tool? Draw the floor plan and describe the shot. Say so plainly. Then paint the same set **as the phone records it**, upright, with a plain mannequin on the seat. That is the picture people decide on: it is what their followers will see.
 
 **6. Hand it over.** First the picture, then the numbers, then the steps in the order to do them, then what to buy with estimated prices. Save it as `set.json` and make the page:
 
@@ -62,7 +62,7 @@ python3 <this skill>/scripts/page.py my-room/set.json my-room/set.html
 
 - **Owned means seen.** Say "you have it" only when it is in a photo. "You said you have it" when they told you. Everything else goes on the shopping list.
 - **The real room stays real.** Never add a window, a door or a view. Never move a wall. A picture that does is thrown away.
-- **Nobody in the pictures.** An empty seat is faster, keeps the room true and lets them imagine themselves.
+- **No people in the pictures.** The room picture has an empty seat. The phone picture has a faceless mannequin. Never paint a person, and never put someone's real face or body in a set.
 - **Estimates are called estimates.** Sizes, distances and prices.
 - **It has to work at night.** A dark window is not a light.
 - **Their home is private.** Keep photos on their own machine. Strip location data before anything is shared. Look for faces, mail, screens and house numbers first. Publish only when they say so.

@@ -62,7 +62,7 @@ async function seeThrough(call, jobs, row, wait, greet) {
     const at = (name) => jobs.file('projects/' + id + '/' + name);
     const body = await readFile(at('project.json'));
     const project = JSON.parse(body);
-    const names = [project.look?.file, ...Object.values(project.photos).map((p) => p.file), ...project.sets.map((s) => s.preview)];
+    const names = [project.look?.file, ...Object.values(project.photos).map((p) => p.file), ...project.sets.flatMap((s) => [s.preview, s.shot])];
     const put = async (name) => {
       const path = at(name);
       if (path && existsSync(path)) await call('out/' + id + '/' + name, { method: 'PUT', body: await readFile(path) }).then(() => sentFiles.add(name));
